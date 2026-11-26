@@ -37,8 +37,9 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'rest_framework',
     'AccountApp',  #aaplication eli sna3neha
-    'AppointmentApp', 
+    'AppointmentApp',
 ]
 
 MIDDLEWARE = [
@@ -56,7 +57,7 @@ ROOT_URLCONF = 'workshop0.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'AppointmentApp' / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [

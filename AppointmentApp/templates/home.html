@@ -1,0 +1,12 @@
+<h1>Cabinet Médical</h1>
+<a href="{% url 'appointment-list' %}">Voir les rendez-vous</a> |
+<a href="{% url 'appointment-create' %}">Prendre rendez-vous</a> |
+<a href="{% url 'doctor-list' %}">Nos médecins</a>
+<h2>Nos médecins</h2>
+<ul>
+{% for d in doctors %}
+  <li>Dr {{ d.first_name }} {{ d.last_name }} - {{ d.license_number }}</li>
+{% empty %}
+  <li>Aucun médecin</li>
+{% endfor %}
+</ul>

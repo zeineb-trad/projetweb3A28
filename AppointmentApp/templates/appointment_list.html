@@ -1,0 +1,10 @@
+<h1>Rendez-vous</h1>
+<a href="{% url 'appointment-create' %}">+ Nouveau rendez-vous</a> |
+<a href="{% url 'home' %}">Accueil</a>
+<ul>
+{% for a in appointments %}
+  <li>{{ a.appointment_date }} - Dr {{ a.doctor.last_name }} / {{ a.patient.first_name }} {{ a.patient.last_name }} - {{ a.status }}</li>
+{% empty %}
+  <li>Aucun rendez-vous</li>
+{% endfor %}
+</ul>
