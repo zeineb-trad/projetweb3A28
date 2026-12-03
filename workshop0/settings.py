@@ -57,7 +57,7 @@ ROOT_URLCONF = 'workshop0.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / 'AppointmentApp' / 'templates'],
+        'DIRS': [BASE_DIR /  'Templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [

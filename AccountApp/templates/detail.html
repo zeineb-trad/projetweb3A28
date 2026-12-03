@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Detail</title>
+</head>
+<body>
+    {% if error %}
+        <h1>{{ error }}</h1>
+    {% else %}
+        <h1>{{ speciality.name }}</h1>
+        <h2>Liste des docteurs :</h2>
+        <ul>
+            {% for doc in liste_doc %}
+            <li>Dr {{ doc.last_name }} {{ doc.first_name }}</li>
+            {% empty %}
+            <li>Aucun docteur pour cette spécialité</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    <a href="/account/specialities/">Retour à la liste</a>
+</body>
+</html>

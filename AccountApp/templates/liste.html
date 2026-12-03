@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Specialities</title>
+</head>
+<body>
+    <h1>list of specialities</h1>
+    <ul>
+        {% for spec in specialities %}
+       <li><a href="/account/specialities/{{ spec.id }}/">{{ spec.name }}</a></li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

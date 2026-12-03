@@ -25,7 +25,7 @@ def appointment_create(request):
         form = AppointmentForm(request.POST, request.FILES)
         if form.is_valid():
             form.save()
-            return redirect('appointment-list')
+            return redirect('appointments')
     else:
         form = AppointmentForm()
     return render(request, 'appointment_form.html', {'form': form})
