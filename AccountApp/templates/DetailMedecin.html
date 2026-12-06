@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head><title>Détail Médecin</title></head>
+<body>
+    <h1>Dr {{ medecin.last_name }} {{ medecin.first_name }}</h1>
+    <p>Licence : {{ medecin.license_number }}</p>
+    <p>Téléphone : {{ medecin.phone }}</p>
+    <p>Spécialités :
+        {% for spec in medecin.specialties.all %}
+            {{ spec.name }}{% if not forloop.last %}, {% endif %}
+        {% endfor %}
+    </p>
+    <h2>Rendez-vous :</h2>
+    <ul>
+        {% for rdv in rdvs %}
+        <li>{{ rdv.appointment_date }} - {{ rdv.patient }} - {{ rdv.get_status_display }}</li>
+        {% empty %}
+        <li>Aucun rendez-vous</li>
+        {% endfor %}
+    </ul>
+    <a href="/account/medecins/">Retour</a>
+</body>
+</html>

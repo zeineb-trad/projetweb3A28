@@ -22,11 +22,7 @@ class Appointment(models.Model):
 
     appointment_date = models.DateTimeField()
     reason = models.TextField()
-    prescription = models.FileField(
-        upload_to='prescriptions/',
-        blank=True,
-        validators=[FileExtensionValidator(['pdf'])]
-    )
+    prescription = models.FileField(upload_to='prescriptions/', blank=True, null=True, validators=[FileExtensionValidator(['pdf'])])
     status = models.CharField(
         max_length=10,
         choices=Status.choices,

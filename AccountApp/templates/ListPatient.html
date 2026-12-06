@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patients</title>
+</head>
+<body>
+    <h1>Liste des patients</h1>
+    <ul>
+        {% for patient in patients %}
+        <li>
+            <a href="/account/patients/{{ patient.id }}/rdv/">
+                {{ patient.last_name }} {{ patient.first_name }}
+            </a>
+            - CIN : {{ patient.national_id }}
+        </li>
+        {% empty %}
+        <li>Aucun patient</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

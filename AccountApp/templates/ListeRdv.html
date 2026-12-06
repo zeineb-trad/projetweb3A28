@@ -1,0 +1,8 @@
+<h1>Liste des rendez-vous - {{ status }}</h1>
+<ul>
+{% for rdv in rdvs %}
+<li>{{ rdv.appointment_date }} - {{ rdv.doctor }} - {{ rdv.patient }} - {{ rdv.get_status_display }}</li>
+{% empty %}
+<li>Aucun rendez-vous</li>
+{% endfor %}
+</ul>

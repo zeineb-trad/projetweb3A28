@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head><title>Mes Rendez-vous</title></head>
+<body>
+    <h1>Mes Rendez-vous - {{ patient.last_name }} {{ patient.first_name }}</h1>
+    <table border="1">
+        <tr>
+            <th>Date</th>
+            <th>Médecin</th>
+            <th>Durée</th>
+            <th>Statut</th>
+            <th>Actions</th>
+        </tr>
+        {% for rdv in rdvs %}
+        <tr>
+            <td>{{ rdv.appointment_date|date:"d/m/Y H:i" }}</td>
+            <td>Dr {{ rdv.doctor.last_name }} {{ rdv.doctor.first_name }}</td>
+            <td>{{ rdv.duration_minutes }} min</td>
+            <td>{{ rdv.get_status_display }}</td>
+            <td>
+                <a href="/account/rdv/{{ rdv.id }}/update/">Modifier</a>
+                <form method="post" action="/account/rdv/{{ rdv.id }}/annuler/" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" {% if rdv.status == 'CANCELLED' %}disabled{% endif %}>Annuler</button>
+                </form>
+                <a href="/account/rdv/{{ rdv.id }}/supprimer/">Supprimer</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">Aucun rendez-vous</td></tr>
+        {% endfor %}
+    </table>
+    <br>
+    <a href="/rdv/{{ patient.id }}/nouveau/">+ Prendre un rendez-vous</a>
+</body>
+</html>

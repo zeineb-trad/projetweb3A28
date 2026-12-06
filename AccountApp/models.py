@@ -33,6 +33,9 @@ class Doctor(User):
         blank=True,
     )
 
+    def __str__(self):
+        return f"Dr {self.last_name} {self.first_name}"
+
     class Meta:
         verbose_name = "Doctor"
         verbose_name_plural = "Doctors"
@@ -53,12 +56,13 @@ class Patient(User):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    def __str__(self):
+        return f"{self.last_name} {self.first_name}"
+
     class Meta:
         verbose_name = "Patient"
         verbose_name_plural = "Patients"
 
-
-   
 # ---------- Specialty ----------
 class Specialty(models.Model):
     name = models.CharField(max_length=255)

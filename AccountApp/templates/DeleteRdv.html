@@ -1,0 +1,4 @@
+<h1>Supprimer le rendez-vous ?</h1>
+<p>Voulez-vous vraiment supprimer le rendez-vous du {{ object.appointment_date }} avec {{ object.doctor }} ?</p>
+<form method="post">{% csrf_token %}<button type="submit">Oui, supprimer</button></form>
+<a href="/account/patients/">Non, retour</a>
