@@ -5,6 +5,7 @@ from django.views.generic import ListView, CreateView, UpdateView, DeleteView
 from django.urls import reverse_lazy
 from .models import Specialty, Doctor, Patient
 from AppointmentApp.models import Appointment
+from django.contrib.auth.views import LoginView, LogoutView
 
 def home(request, name):
     return render(request, 'home.html', {'name': name})
@@ -103,3 +104,5 @@ class DeleteRdvView(DeleteView):
 
     def get_success_url(self):
         return reverse_lazy('ListPatient')
+class loginView(LoginView):
+    template_name = 'login.html'

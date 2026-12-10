@@ -1,6 +1,9 @@
 from django.urls import path
 from .views import home, SpecialtyListView, detailSpeciality, SpecialtyCreateView
 from .views import bonjour, ListMedecinView, DetailMedecin, ListPatientView, MesRdv, UpdateRdvView, AnnulerRdv, DeleteRdvView
+from django.urls import path
+from .views import *
+from django.contrib.auth.views import LogoutView
 
 urlpatterns = [
     # El 9dim mte3ek
@@ -17,4 +20,6 @@ urlpatterns = [
     path('rdv/<int:pk>/update/', UpdateRdvView.as_view(), name='UpdateRdv'),
     path('rdv/<int:pk>/annuler/', AnnulerRdv, name='AnnulerRdv'),
     path('rdv/<int:pk>/supprimer/', DeleteRdvView.as_view(), name='DeleteRdv'),
+    path('login/', loginView.as_view(), name='login'),
+    path('logout/', LogoutView.as_view(), name='logout'),
 ]

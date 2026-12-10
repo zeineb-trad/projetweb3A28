@@ -5,17 +5,33 @@
 </head>
 <body>
     <h1>Liste des patients</h1>
-    <ul>
+    <form method="post" action="/account/logout/" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+    <table border="1">
+        <tr>
+            <th>Username</th>
+            <th>Nom</th>
+            <th>CIN</th>
+            <th>Action</th>
+        </tr>
         {% for patient in patients %}
-        <li>
-            <a href="/account/patients/{{ patient.id }}/rdv/">
-                {{ patient.last_name }} {{ patient.first_name }}
-            </a>
-            - CIN : {{ patient.national_id }}
-        </li>
+        <tr>
+            <td>
+                <a href="/account/patients/{{ patient.id }}/rdv/">
+                    {{ patient.username }}
+                </a>
+            </td>
+            <td>{{ patient.last_name }} {{ patient.first_name }}</td>
+            <td>{{ patient.national_id }}</td>
+            <td>
+                <a href="/account/patients/{{ patient.id }}/rdv/">Voir Rendez-vous</a>
+            </td>
+        </tr>
         {% empty %}
-        <li>Aucun patient</li>
+        <tr><td colspan="4">Aucun patient</td></tr>
         {% endfor %}
-    </ul>
+    </table>
 </body>
 </html>

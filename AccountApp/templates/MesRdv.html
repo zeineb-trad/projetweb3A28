@@ -3,6 +3,10 @@
 <head><title>Mes Rendez-vous</title></head>
 <body>
     <h1>Mes Rendez-vous - {{ patient.last_name }} {{ patient.first_name }}</h1>
+    <form method="post" action="/account/logout/" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
     <table border="1">
         <tr>
             <th>Date</th>
@@ -18,7 +22,11 @@
             <td>{{ rdv.duration_minutes }} min</td>
             <td>{{ rdv.get_status_display }}</td>
             <td>
-                <a href="/account/rdv/{{ rdv.id }}/update/">Modifier</a>
+                {% if rdv.status == 'PENDING' %}
+                    <a href="/account/rdv/{{ rdv.id }}/update/">Modifier</a>
+                {% else %}
+                    Modifier
+                {% endif %}
                 <form method="post" action="/account/rdv/{{ rdv.id }}/annuler/" style="display:inline;">
                     {% csrf_token %}
                     <button type="submit" {% if rdv.status == 'CANCELLED' %}disabled{% endif %}>Annuler</button>
@@ -32,5 +40,7 @@
     </table>
     <br>
     <a href="/rdv/{{ patient.id }}/nouveau/">+ Prendre un rendez-vous</a>
+    <br><br>
+    <a href="/account/patients/">Retour à la liste des patients</a>
 </body>
 </html>
